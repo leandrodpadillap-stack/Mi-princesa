@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para María 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Dancing Script',cursive;
+  text-align:center;
+  background:linear-gradient(#ff6f91,#ffe4ec);
+  overflow-x:hidden;
+}
+
+.hidden{display:none;}
+
+.card{
+  background:white;
+  margin:25px auto;
+  max-width:720px;
+  padding:30px;
+  border-radius:30px;
+  box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+button{
+  background:#ff4d6d;
+  border:none;
+  color:white;
+  padding:10px 20px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+input{
+  padding:10px;
+  border-radius:15px;
+  width:70%;
+  font-family:'Dancing Script',cursive;
+}
+
+/* ❤️ Corazón login */
+@keyframes beat{
+  0%{transform:scale(1);}
+  30%{transform:scale(1.2);}
+  60%{transform:scale(1);}
+}
+#heart-login{
+  font-size:80px;
+  animation:beat 1.3s infinite;
+  color:#ff1a3c;
+}
+
+/* ✉️ Sobre */
+#envelope{
+  width:300px;
+  height:200px;
+  background:#ff4d6d;
+  border-radius:15px;
+  margin:40px auto;
+  transition:transform 1s;
+}
+#envelope.open{transform:rotateX(180deg);}
+
+/* ✍️ Carta */
+#screen{
+  min-height:300px;
+  font-size:1.6em;
+  color:#7a0f25;
+  white-space:pre-wrap;
+  font-family:'Great Vibes',cursive;
+}
+
+/* 📸 Galería */
+#gallery img{
+  width:60%;
+  max-width:280px;
+  border-radius:18px;
+  border:4px solid #ff4d6d;
+  margin:12px auto;
+  display:block;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+/* ❤️ Corazones */
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:18px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0;}
+}
+
+/* 🎉 Celebración */
+@keyframes rise{
+  to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* ⏳ Contador */
+#counter{
+  font-size:1.4em;
+  color:#7a0f25;
+  font-family:'Great Vibes',cursive;
+}
+
+/* 🎵 Aviso música */
+#musicHint{
+  position:fixed;
+  bottom:85px;
+  right:15px;
+  background:#ff4d6d;
+  color:white;
+  padding:6px 12px;
+  border-radius:15px;
+  font-size:16px;
+  animation:beat 1.5s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="card">
+  <div id="heart-login">❤️</div>
+  <h2>Nuestra Clave</h2>
+  <input id="pass" type="password" placeholder="Contraseña">
+  <br><br>
+  <button id="btnEnter">Abrir mi corazón 💌</button>
+</div>
+
+<!-- SOBRE -->
+<div id="envelope" class="hidden"></div>
+
+<!-- CONTENIDO -->
+<div id="content" class="hidden">
+
+<h1>🌸 María 🌸</h1>
+<div id="counter"></div>
+
+<div class="card">
+  <div id="screen"></div>
+</div>
+
+<div class="card">
+  <h3>Pequeñas sorpresas 💕</h3>
+  <button onclick="showMsg('Mi niña, contigo todo es mejor 💖')">💞</button>
+  <button onclick="showMsg('Mi princesa hermosa, eres mi sueño ✨')">👑</button>
+  <button onclick="showMsg('Mi cuchurrumita, eres mi alegría diaria 🌸')">🌷</button>
+  <p id="extraMsg"></p>
+</div>
+
+<div class="card" id="gallery">
+  <h3>Nuestros recuerdos 📸</h3>
+  <img src="foto1.jpg">
+  <img src="foto2.jpg">
+  <img src="foto3.jpg">
+</div>
+
+<div class="card">
+  <h3>Mi vida…</h3>
+  <p>¿Quieres pasar el resto de tu vida conmigo? 💍</p>
+  <input id="proposalAnswer" placeholder="Escribe aquí tu respuesta…">
+  <br><br>
+  <button onclick="saveProposal()">Responder 💖</button>
+  <p id="savedProposal"></p>
+</div>
+
+</div>
+
+<!-- 🎵 Aviso -->
+<div id="musicHint">Tócame 🎵</div>
+
+<!-- 🎵 Música -->
+<audio id="music">
+  <source src="ssstik.io_1770753757369.mp3" type="audio/mpeg">
+</audio>
+
+<button id="btnMusic" style="
+position:fixed;
+bottom:20px;
+right:20px;
+width:55px;
+height:55px;
+border-radius:50%;
+font-size:22px;">🎵</button>
+
+<script>
+const login = document.getElementById("login");
+const pass = document.getElementById("pass");
+const btnEnter = document.getElementById("btnEnter");
+const envelope = document.getElementById("envelope");
+const content = document.getElementById("content");
+const screen = document.getElementById("screen");
+const counter = document.getElementById("counter");
+const extraMsg = document.getElementById("extraMsg");
+const proposalAnswer = document.getElementById("proposalAnswer");
+const savedProposal = document.getElementById("savedProposal");
+const music = document.getElementById("music");
+const btnMusic = document.getElementById("btnMusic");
+const musicHint = document.getElementById("musicHint");
+
+/* Login */
+btnEnter.addEventListener("click", () => {
+  if(pass.value === "161224"){
+    login.style.display = "none";
+    envelope.classList.remove("hidden");
+
+    setTimeout(()=>{
+      envelope.classList.add("open");
+      setTimeout(()=>{
+        envelope.style.display="none";
+        content.classList.remove("hidden");
+        startLetter();
+        updateCounter();
+      },1000);
+    },500);
+  } else alert("Clave incorrecta 💔");
+});
+
+/* Carta */
+function startLetter(){
+const text=`Mi niña, mi princesa, mi cuchurrumita 🌸
+
+El 28 de diciembre te pedí matrimonio con el corazón temblando,
+pero con la certeza más hermosa de mi vida: eras tú.
+
+Desde ese día entendí que amar es elegir,
+y yo te elijo siempre.
+
+Con todo mi amor,
+Leandro Padilla ❤️
+
+Feliz 14 de febrero, mi vida hermosa.
+Te amooooo mucho 💖`;
+
+screen.innerHTML="";
+const words=text.split(" ");
+let i=0;
+const interval=setInterval(()=>{
+  if(i>=words.length){clearInterval(interval);return;}
+  screen.innerHTML+=words[i]+" ";
+  i++;
+},140);
+}
+
+/* Extras */
+function showMsg(msg){extraMsg.innerText=msg;}
+
+function saveProposal(){
+  const t=proposalAnswer.value;
+  savedProposal.innerText="💖 "+t;
+  if(t.toLowerCase().includes("si")) celebrateYes();
+}
+
+function celebrateYes(){
+  for(let i=0;i<40;i++){
+    setTimeout(()=>{
+      const h=document.createElement("div");
+      h.innerText="💖";
+      h.style.position="fixed";
+      h.style.left=Math.random()*100+"vw";
+      h.style.top="100vh";
+      h.style.fontSize="28px";
+      h.style.animation="rise 3s forwards";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),3000);
+    },i*80);
+  }
+}
+
+/* Contador */
+function updateCounter(){
+  const start=new Date(2024,11,16);
+  const now=new Date();
+  const days=Math.floor((now-start)/(1000*60*60*24));
+  counter.innerText=`🌹 ${days} días juntos 🌹`;
+}
+
+/* Música con aviso reaparece */
+btnMusic.addEventListener("click", ()=>{
+  if(music.paused){
+    music.play();
+    musicHint.style.display="none";
+  } else {
+    music.pause();
+    musicHint.style.display="block";
+  }
+});
+
+/* Corazones */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(5+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},600);
+</script>
+
+</body>
+</html>
